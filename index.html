@@ -1,0 +1,593 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+<meta charset="UTF-8" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+<meta 
+name="description" 
+content="WebDev Summit 2026 — El evento de desarrollo web más importante 
+del año." 
+/> 
+<title>WebDev Summit 2026 | Cumbre de Desarrollo Web</title> 
+
+    <!-- 1. Bulma CSS desde CDN --> 
+<link 
+rel="stylesheet" 
+href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" 
+/> 
+
+     <!-- 2. Font Awesome para los iconos --> 
+    <link 
+      rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" 
+    />
+
+     <!-- 3. Preconnect: le indica al navegador que se conecte al servidor 
+         de fuentes anticipadamente para cargarlas más rápido --> 
+    <link rel="preconnect" href="https://fonts.googleapis.com" /> 
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> 
+    <!-- Fuentes: Inter (cuerpo) y Space Grotesk (títulos) --> 
+    <link 
+href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" 
+    /> 
+
+    <!-- PASO 1.2: Tu hoja de estilos personalizada (debe ir DESPUÉS de Bulma) -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+
+    <!-- ==================== HEADER / HERO ==================== -->
+    <!-- PASO 2, 3 y 4: Coloca aquí el <header> con el Navbar y el Hero -->
+    <header>
+
+      <!-- PASO 2: Navbar de Bulma -->
+      <!-- 📘 https://bulma.io/documentation/components/navbar/ -->
+      <nav class="navbar summit-navbar" role="navigation" aria-label="Navegación principal">
+        <div class="container">
+
+          <!-- PASO 2.1: Marca / Logo -->
+          <div class="navbar-brand">
+            <a class="navbar-item summit-logo" href="#">
+              <span class="logo-icon"><i class="fa-solid fa-code"></i></span>
+              <span class="logo-text">WebDev Summit</span>
+            </a>
+          </div>
+
+          <!-- PASO 2.2 Menú de navegación -->
+          <div class="navbar-menu">
+            <div class="navbar-end">
+              <a class="navbar-item summit-nav-link" href="#conferencistas">Conferencistas</a>
+              <a class="navbar-item summit-nav-link" href="#agenda">Agenda</a>
+              <a class="navbar-item summit-nav-link" href="#registro">Registro</a>
+            </div>
+          </div>
+
+        </div>
+      </nav>
+
+      <!-- PASO 3: Hero de Bulma -->
+      <!-- 📘 https://bulma.io/documentation/layout/hero/ -->
+      <section class="hero is-fullheight-with-navbar summit-hero">
+        <div class="hero-body">
+          <div class="container has-text-centered">
+
+            <!-- PASO 3.1: Badge de fecha -->
+            <div class="summit-badge">
+              <i class="fa-regular fa-calendar"></i>
+              15 – 17 OCTUBRE 2026 &bull; CIUDAD DE MÉXICO
+            </div>
+
+            <!-- PASO 3.2: Titulo -->
+            <h1 class="title is-1 summit-hero-title">
+              WebDev <span class="highlight">Summit</span> 2026
+            </h1>
+
+            <!-- PASO 3.3: Subtitulo -->
+            <p class="subtitle is-4 summit-hero-subtitle">
+              El evento de desarrollo web más importante del año.<br />
+              Aprende, conecta y transforma el futuro digital.
+            </p>
+
+<!-- Estadísticas numéricas --> 
+<div class="summit-hero-stats"> 
+<div class="stat-item"> 
+ <span class="stat-number">30+</span> 
+  <span class="stat-label">Ponentes</span> 
+        </div> 
+        <div class="stat-divider"></div> 
+        <div class="stat-item"> 
+          <span class="stat-number">3</span> 
+          <span class="stat-label">Días</span> 
+        </div> 
+        <div class="stat-divider"></div> 
+        <div class="stat-item"> 
+          <span class="stat-number">2 000</span> 
+          <span class="stat-label">Asistentes</span> 
+        </div> 
+      </div>
+
+            <!-- PASO 3.4: Acciones Hero / Botones -->
+            <div class="summit-hero-actions">
+              <!-- Boton 1 -->
+              <a href="#registro" class="button summit-btn-primary is-large">
+                <span class="icon"><i class="fa-solid fa-ticket"></i></span>
+                <span>Conseguir mi lugar</span>
+              </a>
+              <!-- Boton 2 -->
+              <a href="#conferencistas" class="button summit-btn-ghost is-large">
+                <span class="icon"><i class="fa-solid fa-users"></i></span>
+                <span>Ver conferencistas</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </header>
+    <!-- /HEADER -->
+
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main>
+
+      <!-- -------- PASO 4: SECCIÓN CONFERENCISTAS -------- -->
+      <!-- 📘 Columns: https://bulma.io/documentation/columns/basics/ -->
+      <!-- 📘 Card:    https://bulma.io/documentation/components/card/ -->
+      <section id="conferencistas" class="section summit-speakers-section">
+
+        <div class="container">
+
+          <!-- PASO 4.1 Encabezado de sección -->
+          <div class="section-header has-text-centered mb-6">
+            <span class="section-label">Speakers 2026</span>
+            <h2 class="title is-2 summit-section-title">Conferencistas Invitados</h2>
+            <p class="subtitle is-5 summit-section-subtitle">
+              Aprende de los mejores referentes del desarrollo web moderno.
+            </p>
+          </div>
+
+          <!-- PASO 4.2 Sistema de columnas Bulma — 3 columnas iguales -->
+          <div class="columns is-centered is-variable is-5">
+
+            <!-- PASO 4.3 Tarjeta de speaker 1: Lucas Vega -->
+            <div class="column is-4">
+              <article class="card summit-card">
+
+                <!-- PASO 4.3.1 Banner superior de color + avatar circular -->
+                <div class="speaker-banner">
+                  <!-- PASO 4.3.2 Avatar -->
+                  <figure class="speaker-avatar">
+                    <img
+                      src="img/lucas-vega.jpg"
+                      alt="Foto de Lucas Vega, especialista en Arquitectura Frontend"
+                      width="120"
+                      height="120"
+                      loading="lazy"
+                    />
+                  </figure>
+                </div>
+
+                <!-- PASO 4.3.3 Contenido de la tarjeta -->
+                <div class="card-content speaker-card-content">
+                  <!-- PASO 4.3.4 Tag -->
+                  <div class="speaker-tag">Frontend Architecture</div>
+                  <!-- PASO 4.3.5 Nombre -->
+                  <h3 class="speaker-name">Lucas Vega</h3>
+                  <!-- PASO 4.3.6 Rol -->
+                  <p class="speaker-role">
+                    <i class="fa-solid fa-building"></i> Google LLC &middot; Staff Engineer
+                  </p>
+                  <!-- PASO 4.3.7 Bio -->
+                  <div class="content speaker-bio">
+                    Pionero en arquitecturas frontend escalables y sistemas de diseño de alta
+                    performance. Contribuidor activo del ecosistema de React y Web Components.
+                  </div>
+                  <!-- PASO 4.3.8 Charla -->
+                  <div class="speaker-talk">
+                    <i class="fa-solid fa-microphone"></i>
+                    <strong>Charla:</strong> "Micro-frontends en producción: lecciones reales"
+                  </div>
+                  <!-- PASO 4.3.9 Redes sociales -->
+                  <div class="speaker-social mt-3">
+                    <!-- PASO 4.3.10 Twitter -->
+                    <a href="#" class="social-link" aria-label="Twitter de Lucas Vega">
+                      <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <!-- PASO 4.3.11 LinkedIn -->
+                    <a href="#" class="social-link" aria-label="LinkedIn de Lucas Vega">
+                      <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <!-- PASO 4.3.12 GitHub -->
+                    <a href="#" class="social-link" aria-label="GitHub de Lucas Vega">
+                      <i class="fa-brands fa-github"></i>
+                    </a>
+                  </div>
+                </div>
+
+              </article>
+            </div>
+            <!-- /Speaker 1 -->
+
+            <article class="card summit-card summit-card--featured">
+
+  <!-- Banner destacado -->
+  <div class="speaker-banner speaker-banner--featured">
+    <figure class="speaker-avatar speaker-avatar--featured">
+      <img
+        src="img/ana-restrepo.jpg"
+        alt="Foto de Ana Restrepo, experta en CSS Avanzado y Diseño de Sistemas"
+        width="120"
+        height="120"
+        loading="lazy"
+      />
+    </figure>
+  </div>
+
+  <!-- Contenido -->
+  <div class="card-content speaker-card-content">
+    
+    <!-- Tag -->
+    <div class="speaker-tag speaker-tag--featured">Keynote Speaker</div>
+    
+    <!-- Nombre -->
+    <h3 class="speaker-name">Ana Restrepo</h3>
+    
+    <!-- Rol -->
+    <p class="speaker-role">
+      <i class="fa-solid fa-building"></i> Vercel &middot; Principal Designer
+    </p>
+    
+    <!-- Bio -->
+    <div class="content speaker-bio">
+      Referente latinoamericana en CSS avanzado, design tokens y accesibilidad web.
+      Autora del best-seller "CSS Sin Límites" y speaker internacional en 15 países.
+    </div>
+    
+    <!-- Charla -->
+    <div class="speaker-talk">
+      <i class="fa-solid fa-microphone"></i>
+      <strong>Charla:</strong> "CSS Container Queries: rediseñando lo responsive"
+    </div>
+    
+    <!-- Redes sociales -->
+    <div class="speaker-social mt-3">
+      
+      <a href="#" class="social-link" aria-label="Twitter de Ana Restrepo">
+        <i class="fa-brands fa-x-twitter"></i>
+      </a>
+      
+      <a href="#" class="social-link" aria-label="LinkedIn de Ana Restrepo">
+        <i class="fa-brands fa-linkedin"></i>
+      </a>
+      
+      <a href="#" class="social-link" aria-label="GitHub de Ana Restrepo">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      
+    </div>
+
+  </div>
+
+</article>
+
+<!-- Speaker 3: Marco Hidalgo --> 
+<div class="column is-4"> 
+<article class="card summit-card"> 
+<div class="speaker-banner"> 
+<figure class="speaker-avatar"> 
+<img 
+src="img/marco-hidalgo.jpg" 
+alt="Foto de Marco Hidalgo, experto en Performance Web y Core 
+Web Vitals" 
+width="120" 
+height="120" 
+loading="lazy" 
+/> 
+</figure> 
+</div> 
+<div class="card-content speaker-card-content"> 
+<div class="speaker-tag">Web Performance</div> 
+<h3 class="speaker-name">Marco Hidalgo</h3> 
+<p class="speaker-role"> 
+<i class="fa-solid fa-building"></i> Cloudflare &middot; DevRel Lead y estrategias 
+</p> 
+<div class="content speaker-bio"> 
+Especialista en optimización de Core Web Vitals, Edge Computing 
+de caché avanzadas. Ha mejorado el rendimiento de más de 200 
+productos digitales. 
+</div> 
+<div class="speaker-talk"> 
+<i class="fa-solid fa-microphone"></i> 
+<strong>Charla:</strong> "Core Web Vitals 2026: el estándar que 
+nadie puede ignorar" 
+</div> 
+<div class="speaker-social mt-3"> 
+<a href="#" class="social-link" aria-label="Twitter de Marco 
+Hidalgo"> 
+<i class="fa-brands fa-x-twitter"></i> 
+</a> 
+<a href="#" class="social-link" aria-label="LinkedIn de Marco 
+Hidalgo"> 
+<i class="fa-brands fa-linkedin"></i> 
+</a> 
+<a href="#" class="social-link" aria-label="GitHub de Marco 
+Hidalgo"> 
+<i class="fa-brands fa-github"></i> 
+</a> 
+</div> 
+</div> 
+</article> 
+</div><!-- /column Speaker 3 --> 
+</div><!-- /columns --> 
+</div><!-- /container --> 
+</section><!-- /conferencistas -->
+
+
+      <!-- -------- PASO 5: SECCIÓN AGENDA -------- -->
+      <!-- 📘 https://bulma.io/documentation/columns/basics/ -->
+      <section id="agenda" class="section summit-agenda-section">
+        <div class="container">
+
+          <!-- Encabezado de la sección -->
+          <div class="section-header has-text-centered mb-6">
+            <span class="section-label">Octubre 2026</span>
+            <h2 class="title is-2 summit-section-title">Agenda del Evento</h2>
+            <p class="subtitle is-5 summit-section-subtitle">Tres días intensos de aprendizaje y networking.</p>
+          </div>
+
+          <!-- Columnas de la agenda -->
+          <div class="columns is-variable is-4">
+
+            <!-- Columna del día 1 -->
+            <div class="column">
+              <!-- Tarjeta del día -->
+              <div class="agenda-day-card">
+                <!-- Encabezado del día -->
+                <div class="agenda-day-header">
+                  <!-- Número del día -->
+                  <span class="agenda-day-number">15</span>
+                  <!-- Etiqueta del día -->
+                  <span class="agenda-day-label">OCT · Día 1</span>
+                </div>
+                <!-- Lista de actividades -->
+                <ul class="agenda-list">
+                  <!-- Actividad 1 -->
+                  <li><span class="agenda-time">09:00</span> Apertura &amp; Keynote Principal</li>
+                  <!-- Actividad 2 -->
+                  <li><span class="agenda-time">11:00</span> CSS Container Queries — Ana Restrepo</li>
+                  <!-- Actividad 3 -->
+                  <li><span class="agenda-time">14:00</span> Talleres prácticos</li>
+                  <!-- Actividad 4 -->
+                  <li><span class="agenda-time">18:00</span> Networking Happy Hour</li>
+                </ul>
+              </div>
+            </div>
+
+             <!-- Columna del día 2 --> 
+      <div class="column"> 
+        <div class="agenda-day-card"> 
+          <div class="agenda-day-header"> 
+            <span class="agenda-day-number">16</span> 
+            <span class="agenda-day-label">OCT · Día 2</span> 
+          </div> 
+          <ul class="agenda-list"> 
+            <li><span class="agenda-time">09:00</span> Micro-frontends — Lucas Vega</li> 
+            <li><span class="agenda-time">11:30</span> Hackathon Grupal</li> 
+            <li><span class="agenda-time">15:00</span> Paneles y Q&amp;A</li> 
+            <li><span class="agenda-time">19:00</span> Gala de Premios</li> 
+          </ul> 
+        </div> 
+      </div>
+
+             <!-- Columna del día 3 --> 
+      <div class="column"> 
+        <div class="agenda-day-card"> 
+          <div class="agenda-day-header"> 
+            <span class="agenda-day-number">17</span> 
+            <span class="agenda-day-label">OCT · Día 3</span> 
+          </div> 
+          <ul class="agenda-list"> 
+            <li><span class="agenda-time">09:30</span> Core Web Vitals — Marco 
+Hidalgo</li> 
+            <li><span class="agenda-time">12:00</span> Workshops avanzados</li> 
+            <li><span class="agenda-time">15:00</span> Mesa redonda de 
+cierre</li> 
+            <li><span class="agenda-time">17:00</span> Clausura oficial</li> 
+          </ul> 
+        </div> 
+      </div> 
+ 
+    </div><!-- /columns --> 
+  </div><!-- /container --> 
+</section><!-- /agenda --> 
+
+          </div><!-- /columns -->
+        </div><!-- /container -->
+      </section>
+      <!-- /AGENDA -->
+
+
+      <!-- -------- SECCIÓN: REGISTRO -------- --> 
+<section id="registro" class="section summit-register-section"> 
+<div class="container"> 
+<div class="columns is-centered"> 
+<div class="column is-8-tablet is-6-desktop"> 
+<div class="section-header has-text-centered mb-6"> 
+<span class="section-label">Cupos Limitados</span> 
+<h2 class="title is-2 summit-section-title">Regístrate Ahora</h2> 
+<p class="subtitle is-5 summit-section-subtitle"> 
+Asegura tu lugar en el evento más esperado del año. 
+</p> 
+</div> 
+<form class="summit-form" action="#" method="post" novalidate>
+
+<!-- Campo: Nombre completo --> 
+<div class="field"> 
+<label class="label" for="nombre">Nombre Completo</label> 
+<div class="control has-icons-left"> 
+<input 
+class="input summit-input" 
+type="text" 
+id="nombre" 
+name="nombre" 
+placeholder="Ej: María González" 
+required 
+autocomplete="name" 
+/> 
+<span class="icon is-small is-left"> 
+<i class="fa-solid fa-user"></i> 
+</span> 
+</div> 
+</div> 
+<!-- Campo: Correo electrónico --> 
+<div class="field"> 
+<label class="label" for="correo">Correo Electrónico</label> 
+<div class="control has-icons-left"> 
+<input 
+class="input summit-input" 
+type="email" 
+                id="correo" 
+                name="correo" 
+                placeholder="Ej: maria@tucorreo.com" 
+                required 
+                autocomplete="email" 
+              /> 
+              <span class="icon is-small is-left"> 
+                <i class="fa-solid fa-envelope"></i> 
+              </span> 
+            </div> 
+          </div>
+
+
+
+ <!-- Campo: Empresa / Organización --> 
+          <div class="field"> 
+            <label class="label" for="empresa">Empresa / Institución</label> 
+            <div class="control has-icons-left"> 
+              <input 
+                class="input summit-input" 
+                type="text" 
+                id="empresa" 
+                name="empresa" 
+                placeholder="Ej: Startup XYZ" 
+                autocomplete="organization" 
+              /> 
+              <span class="icon is-small is-left"> 
+                <i class="fa-solid fa-building"></i> 
+              </span> 
+            </div> 
+          </div>  
+
+ <!-- Campo: Tipo de entrada (Select) --> 
+          <div class="field"> 
+            <label class="label" for="tipo-entrada">Tipo de Entrada</label> 
+            <div class="control has-icons-left"> 
+<div class="select summit-select is-fullwidth"> 
+<select id="tipo-entrada" name="tipo-entrada" required> 
+<option value="" disabled selected>Selecciona tu tipo de 
+entrada</option> 
+<option value="general">
+🎟
+ General — $199 USD</option> 
+<option value="estudiante">
+🎓
+ Estudiante — $89 USD (ID 
+requerida)</option> 
+<option value="vip">
+⭐
+ VIP — $399 USD (acceso 
+prioritario)</option> 
+<option value="virtual">
+💻
+ Virtual — $49 USD (transmisión en 
+vivo)</option> 
+<option value="equipo">
+👥
+ Equipo (5+) — $149 
+USD/persona</option> 
+</select> 
+</div> 
+<span class="icon is-small is-left"> 
+<i class="fa-solid fa-ticket"></i> 
+</span> 
+</div> 
+</div> 
+
+<!-- Checkbox de términos y condiciones --> 
+<div class="field"> 
+<div class="control"> 
+<label class="checkbox summit-checkbox"> 
+<input type="checkbox" id="terminos" name="terminos" required 
+Acepto los href="#" class="terms-link">Términos y condiciones</a> 
+del evento. 
+</label> 
+</div> 
+</div> 
+<!-- Botón de envío --> 
+<div class="field mt-5"> 
+<div class="control"> 
+<button type="submit" class="button summit-btn-primary 
+is-fullwidth is-medium"> 
+<span class="icon"><i class="fa-solid 
+fa-paper-plane"></i></span> 
+<span>Completar mi Registro</span> 
+</button> 
+</div> 
+</div> 
+</form> 
+</div> 
+</div><!-- /columns --> 
+</div><!-- /container --> 
+</section><!-- /registro --> 
+</main>
+
+    <!-- ==================== FOOTER ==================== --> 
+<footer class="footer summit-footer"> 
+<div class="container"> 
+<div class="columns is-vcentered"> 
+<!-- Columna de marca --> 
+<div class="column"> 
+<p class="summit-footer-brand"> 
+<span class="logo-icon"><i class="fa-solid fa-code"></i></span> 
+WebDev Summit 2026 
+</p> 
+<p class="summit-footer-tagline">El futuro web, hoy.</p> 
+</div> 
+<!-- Columna de enlaces legales --> 
+<div class="column has-text-centered"> 
+<p class="summit-footer-links"> 
+<a href="#">Política de Privacidad</a> &bull; 
+<a href="#">Código de Conducta</a> &bull; 
+<a href="#">Contacto</a> 
+</p> 
+</div> 
+<!-- Columna de redes sociales --> 
+<div class="column has-text-right"> 
+<div class="summit-footer-social"> 
+<a href="#" aria-label="Twitter"> 
+<i class="fa-brands fa-x-twitter"></i> 
+</a> 
+<a href="#" aria-label="LinkedIn"> 
+<i class="fa-brands fa-linkedin"></i> 
+</a> 
+<a href="#" aria-label="YouTube"> 
+<i class="fa-brands fa-youtube"></i> 
+</a> 
+<a href="#" aria-label="GitHub"> 
+<i class="fa-brands fa-github"></i> 
+</a> 
+</div> 
+</div> 
+</div><!-- /columns -->
+
+<hr class="summit-footer-divider" /> 
+<p class="has-text-centered summit-footer-copy"> 
+&copy; 2026 WebDev Summit. Todos los derechos reservados. 
+Diseñado con <i class="fa-solid fa-heart" style="color: 
+var(--accent);"></i> 
+por el equipo de Diseño Web 1. 
+</p> 
+</div><!-- /container --> 
+</footer> 
+  </body> 

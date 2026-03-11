@@ -1,0 +1,570 @@
+/*
+  =====================================================
+  WebDev Summit 2026 — style.css (VERSIÓN ESTUDIANTE)
+  =====================================================
+  INSTRUCCIONES:
+  Busca todos los comentarios marcados con:
+  ✏️  COMPLETA ESTA REGLA
+  y escribe el valor correcto en esa propiedad.
+  Hay exactamente 3 propiedades por sección principal.
+  =====================================================
+*/
+
+/* -------------------------------------------------------
+   1. VARIABLES CSS (Design Tokens)
+   No modifiques esta sección — ya está completa.
+   ------------------------------------------------------- */
+:root {
+  --primary:        #6c63ff;
+  --primary-dark:   #4b44cc;
+  --primary-light:  #ede9ff;
+  --accent:         #ff6584;
+
+  /* ─── Variables del Hero ─── */
+  --hero-bg-start:  #0f0c29;
+  --hero-bg-mid:    #302b63;
+  --hero-bg-end:    #24243e;
+
+  --text-primary:   #1a1a2e;
+  --text-secondary: #555577;
+  --border-color:   #e0e0ef;
+  --bg-section-alt: #f5f5ff;
+
+  --font-body:    'Inter', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+
+  --card-radius:       16px;
+  --card-shadow:       0 8px 30px rgba(108, 99, 255, 0.12);
+  --card-shadow-hover: 0 20px 50px rgba(108, 99, 255, 0.28);
+  --transition-base:   0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* -------------------------------------------------------
+   2. RESET & BASE — Ya completado.
+   ------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, h5, h6, .title { font-family: var(--font-heading); }
+img { display: block; max-width: 100%; height: auto; }
+
+/* -------------------------------------------------------
+   3. NAVBAR — Ya completado.
+   ------------------------------------------------------- */
+.summit-navbar {
+  background-color: rgba(15, 12, 41, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(108, 99, 255, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.summit-logo {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #ffffff !important;
+  gap: 0.5rem;
+  align-items: center;
+}
+.logo-icon { color: var(--primary); font-size: 1.4rem; }
+.logo-text {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.summit-nav-link {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color var(--transition-base);
+}
+.summit-nav-link:hover { color: var(--primary) !important; }
+
+/* -------------------------------------------------------
+   4. HERO — ✏️ Completa las 3 reglas marcadas abajo.
+   ------------------------------------------------------- */
+
+/*
+  Override del Hero de Bulma.
+  Usamos un selector de alta especificidad para asegurarnos
+  de que nuestros estilos sobreescriban los de Bulma.
+*/
+section.hero.summit-hero {
+  background: linear-gradient(
+    135deg,
+    /* ✏️ REGLA 1: Escribe la variable CSS del color de inicio del Hero */
+    /* Pista: la variable se llama --hero-bg-start */
+    var(--hero-bg-start) 0%, 
+    var(--hero-bg-mid) 50%,
+    var(--hero-bg-end) 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* Patrón decorativo de puntos */
+section.hero.summit-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(108, 99, 255, 0.15) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+
+.summit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(108, 99, 255, 0.2);
+  border: 1px solid rgba(108, 99, 255, 0.4);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.45rem 1.2rem;
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+}
+
+.summit-hero-title {
+  /* ✏️ REGLA 2: El texto del título debe ser blanco */
+  /* Pista: usa !important para sobreescribir Bulma */
+  color: #ffffff !important;
+  font-size: clamp(2.5rem, 6vw, 5rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.2rem !important;
+}
+
+.summit-hero-title .highlight {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.summit-hero-subtitle {
+  color: rgba(255, 255, 255, 0.75) !important;
+  max-width: 600px;
+  margin: 0 auto 2rem !important;
+  line-height: 1.7;
+}
+
+.summit-hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Flecha de scroll con animación */
+.scroll-arrow {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 1.5rem;
+  transition: color var(--transition-base);
+  /* ✏️ REGLA 3: Aplica la animación scrollBounce a la flecha */
+  /* Pista: animation: scrollBounce 2s ease-in-out infinite; */
+  animation: scrollBounce 2s ease-in-out infinite; 
+}
+.scroll-arrow:hover { color: var(--primary); }
+
+/* -------------------------------------------------------
+   5. BOTONES — Ya completados.
+   ------------------------------------------------------- */
+.button.summit-btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(108, 99, 255, 0.4);
+  transition: all var(--transition-base);
+}
+.button.summit-btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-dark), #3a33bb);
+  box-shadow: 0 12px 32px rgba(108, 99, 255, 0.55);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+.button.summit-btn-ghost {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  transition: all var(--transition-base);
+}
+.button.summit-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* -------------------------------------------------------
+   6. ENCABEZADOS DE SECCIÓN — Ya completados.
+   ------------------------------------------------------- */
+.section-label {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1rem;
+}
+.summit-section-title {
+  font-family: var(--font-heading) !important;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem) !important;
+  font-weight: 800 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.02em;
+}
+.summit-section-subtitle {
+  color: var(--text-secondary) !important;
+  max-width: 520px;
+  margin: 0 auto !important;
+}
+
+/* -------------------------------------------------------
+   7. CONFERENCISTAS — ✏️ Completa las 3 reglas marcadas.
+   ------------------------------------------------------- */
+.summit-speakers-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  background-color: #ffffff;
+}
+.summit-speakers-section .columns,
+.summit-speakers-section .column { overflow: visible; }
+
+.summit-card {
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  overflow: visible;
+  background: #ffffff;
+  position: relative;
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+  transform-origin: center bottom;
+}
+
+/*
+  ✅ Animación :hover en las Cards.
+  Cuando el usuario pasa el mouse sobre una card,
+  esta debe "levitar" usando transform.
+*/
+.summit-card:hover {
+  /* ✏️ REGLA 4: Aplica escala y elevación a la card al hacer hover */
+  /* Pista: transform: scale(1.04) translateY(-8px); */
+  transform: scale(1.04) translateY(-8px);
+  box-shadow: var(--card-shadow-hover);
+  /* ✏️ REGLA 5: El borde de la card en hover debe ser el color primario */
+  /* Pista: usa var(--primary) */
+  border-color: var(--primary);
+}
+
+.summit-card--featured { border: 2px solid var(--primary); }
+
+/* Banner de color en la parte superior de la card */
+.speaker-banner {
+  background: linear-gradient(135deg, var(--hero-bg-start), var(--hero-bg-mid));
+  height: 130px;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+  position: relative;
+  overflow: visible;
+}
+.speaker-banner--featured {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+/* Avatar circular — la imagen lucirá perfecta en este formato */
+.speaker-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 20px rgba(108, 99, 255, 0.25);
+  position: absolute;
+  bottom: -55px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary-light);
+}
+.speaker-avatar img {
+  width: 100%;
+  height: 100%;
+  /* ✏️ REGLA 6: La imagen del avatar debe cubrir todo el círculo sin deformarse */
+  /* Pista: object-fit: cover; */
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.summit-card:hover .speaker-avatar img { transform: scale(1.08); }
+.speaker-avatar--featured {
+  border-color: var(--primary);
+  box-shadow: 0 4px 24px rgba(108, 99, 255, 0.45);
+}
+
+.speaker-card-content { padding-top: 68px !important; text-align: center; }
+
+.speaker-tag {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  margin-bottom: 0.85rem;
+}
+.speaker-tag--featured {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #ffffff;
+}
+.speaker-name {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 0.3rem 0;
+  line-height: 1.2;
+}
+.speaker-role {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.9rem 0;
+  line-height: 1.4;
+}
+.speaker-role .fa-building { margin-right: 0.3rem; color: var(--primary); }
+.speaker-bio {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.75rem;
+  text-align: left;
+}
+.speaker-talk {
+  background: var(--primary-light);
+  border-left: 3px solid var(--primary);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  margin-top: 0.75rem;
+  text-align: left;
+}
+.speaker-talk .fa-microphone { color: var(--primary); margin-right: 0.4rem; }
+.speaker-social { display: flex; gap: 0.75rem; justify-content: center; }
+.social-link {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  transition: all var(--transition-base);
+  text-decoration: none;
+}
+.social-link:hover { background: var(--primary); color: #ffffff; transform: translateY(-3px); }
+
+/* -------------------------------------------------------
+   8. AGENDA — Ya completada.
+   ------------------------------------------------------- */
+.summit-agenda-section { background-color: var(--bg-section-alt); padding: 5rem 0; }
+.agenda-day-card {
+  background: #ffffff;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  height: 100%;
+}
+.agenda-day-card:hover { transform: translateY(-6px); box-shadow: var(--card-shadow-hover); }
+.agenda-day-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  padding: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.agenda-day-number { font-family: var(--font-heading); font-size: 3rem; font-weight: 900; color: #ffffff; line-height: 1; }
+.agenda-day-label { font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.1em; }
+.agenda-list { list-style: none; padding: 1.25rem; margin: 0; }
+.agenda-list li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+.agenda-list li:last-child { border-bottom: none; }
+.agenda-time { font-family: var(--font-heading); font-size: 0.78rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.15rem 0.5rem; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
+
+/* -------------------------------------------------------
+   9. FORMULARIO — ✏️ Completa las 3 reglas marcadas.
+   ------------------------------------------------------- */
+.summit-register-section {
+  background: linear-gradient(160deg, var(--hero-bg-start) 0%, var(--hero-bg-mid) 100%);
+  padding: 5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.summit-register-section .summit-section-title { color: #ffffff !important; }
+.summit-register-section .summit-section-subtitle { color: rgba(255,255,255,0.7) !important; }
+.summit-register-section .section-label { background: rgba(108,99,255,0.25); color: rgba(255,255,255,0.9); }
+
+.summit-form {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2.5rem;
+}
+.summit-form .label { color: rgba(255,255,255,0.85); font-weight: 600; font-size: 0.9rem; }
+
+/* Override del input de Bulma */
+.summit-input,
+input.summit-input {
+  /* ✏️ REGLA 7: Fondo semitransparente blanco para el input */
+  /* Pista: background: rgba(255, 255, 255, 0.08) !important; */
+  background:rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  /* ✏️ REGLA 8: El texto escrito en el input debe ser blanco */
+  /* Pista: color: #ffffff !important; */
+  color:#ffffff !important;
+  border-radius: 12px !important;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base) !important;
+}
+.summit-input::placeholder { color: rgba(255,255,255,0.4); }
+.summit-input:focus {
+  /* ✏️ REGLA 9: Al hacer foco, el borde del input debe ser el color primario */
+  /* Pista: usa var(--primary) con !important */
+  border-color: var(--primary)!important;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.25) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  outline: none;
+}
+.summit-form .icon.is-left { color: rgba(255,255,255,0.45); }
+.summit-select select {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+}
+.summit-select select option { background: #1e1c3a; color: #ffffff; }
+.summit-checkbox { color: rgba(255,255,255,0.75); font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
+.summit-checkbox input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+.terms-link { color: var(--primary); font-weight: 600; text-decoration: underline; }
+
+/* -------------------------------------------------------
+   10. FOOTER — Ya completado.
+   ------------------------------------------------------- */
+.summit-footer { background: #0a0818; padding: 3rem 1.5rem 2rem; }
+.summit-footer-brand { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 0.5rem; }
+.summit-footer-tagline { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-top: 0.25rem; }
+.summit-footer-links a { color: rgba(255,255,255,0.5); font-size: 0.85rem; transition: color var(--transition-base); text-decoration: none; }
+.summit-footer-links a:hover { color: var(--primary); }
+.summit-footer-social { display: flex; gap: 0.75rem; justify-content: flex-end; }
+.summit-footer-social a { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; transition: all var(--transition-base); text-decoration: none; }
+.summit-footer-social a:hover { background: var(--primary); border-color: var(--primary); color: #ffffff; transform: translateY(-3px); }
+.summit-footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 1.5rem 0; }
+.summit-footer-copy { color: rgba(255,255,255,0.3); font-size: 0.82rem; }
+
+/* -------------------------------------------------------
+   11. ANIMACIONES CSS — Ya completadas.
+   ¡Estas son las animaciones que usas en las reglas de arriba!
+   ------------------------------------------------------- */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0);    opacity: 0.5; }
+  50%       { transform: translateY(8px); opacity: 1;   }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   ESTILOS PARA LAS ESTADÍSTICAS DEL HERO
+   ===================================================== */
+.summit-hero-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin: 2.5rem 0;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #ffffff, rgba(255,255,255,0.8));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.stat-divider {
+  width: 2px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(15deg);
+}
+
+/* Responsive para móviles */
+@media screen and (max-width: 768px) {
+  .summit-hero-stats {
+    gap: 1rem;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .stat-label {
+    font-size: 0.75rem;
+  }
+  
+  .stat-divider {
+    height: 35px;
+  }
+}
+
